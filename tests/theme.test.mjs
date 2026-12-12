@@ -7,7 +7,7 @@ function readJson(path) {
 }
 
 const { themes, terminalThemes } = readJson('orca-plugin.json').contributes
-const [plastic, muted] = themes.map(({ path }) => readJson(path))
+const { tokens, tokenColors } = readJson(themes[0].path)
 const { terminal } = readJson(terminalThemes[0].path)
 
 function luminance(hex) {
@@ -26,24 +26,19 @@ function assertContrast(text, surface, minimum) {
 }
 
 test('Orca can retain every syntax color and the main text pairs', () => {
-  for (const { tokens, tokenColors } of [plastic, muted]) {
-    for (const { settings } of tokenColors) {
-      if (settings.foreground) assertContrast(settings.foreground, tokens['--editor-surface'], 3)
-    }
-    for (const name of ['primary', 'secondary', 'muted', 'accent', 'sidebar', 'tab-active', 'tab-inactive']) {
-      assertContrast(tokens[`--${name}-foreground`], tokens[`--${name}`], 4.5)
-    }
-    assertContrast(tokens['--foreground'], tokens['--background'], 4.5)
-    assertContrast(tokens['--text-link'], tokens['--editor-surface'], 4.5)
+  for (const { settings } of tokenColors) {
+    if (settings.foreground) assertContrast(settings.foreground, tokens['--editor-surface'], 3)
   }
+  for (const name of ['primary', 'secondary', 'muted', 'accent', 'sidebar', 'tab-active', 'tab-inactive']) {
+    assertContrast(tokens[`--${name}-foreground`], tokens[`--${name}`], 4.5)
+  }
+  assertContrast(tokens['--foreground'], tokens['--background'], 4.5)
+  assertContrast(tokens['--text-link'], tokens['--editor-surface'], 4.5)
 })
 
-test('the alternate theme changes only the punctuation color', () => {
-  const expected = structuredClone(plastic)
-  const punctuation = expected.tokenColors.find(rule => rule.scope.includes('punctuation'))
-  assert.equal(punctuation.settings.foreground, '#A9B2C3')
-  punctuation.settings.foreground = '#69707C'
-  assert.deepEqual(muted, expected)
+test('Plastic uses the editor foreground for punctuation', () => {
+  const punctuation = tokenColors.find(rule => rule.scope.includes('punctuation'))
+  assert.equal(punctuation.settings.foreground, tokens['--foreground'])
 })
 
 test('normal and bright ANSI slots both use the original Plastic palette', () => {

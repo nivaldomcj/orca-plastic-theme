@@ -3,9 +3,27 @@
   "id": "plastic-theme",
   "name": "Plastic",
   "version": "0.1.0",
-  "description": "A community port of Will Stone’s Plastic for VS Code, with two dark editor variants and a matching terminal palette.",
+  "description": "Will Stone created the original Plastic theme and color palette for VS Code. This community port brings his dark theme and terminal palette to Orca.",
   "repository": "https://github.com/nivaldomcj/orca-plastic-theme",
   "license": "MIT",
+  "screenshots": [
+    {
+      "path": "screenshots/typescript.png",
+      "alt": "Plastic highlighting a TypeScript interface, RGB tuples and a nearest-color function in Orca."
+    },
+    {
+      "path": "screenshots/terminal.png",
+      "alt": "Orca’s terminal displaying a colorful Plastic banner and all 16 ANSI colors in standard and bright columns."
+    },
+    {
+      "path": "screenshots/python.png",
+      "alt": "Plastic highlighting a Python dataclass and a list of six color swatches in Orca."
+    },
+    {
+      "path": "screenshots/java.png",
+      "alt": "Plastic highlighting a Java record and a stream that finds the nearest palette color in Orca."
+    }
+  ],
   "engines": {
     "orca": ">=1.4.246"
   },
@@ -16,11 +34,6 @@
         "id": "plastic",
         "title": "Plastic",
         "path": "themes/dark.json"
-      },
-      {
-        "id": "plastic-deprioritised-punctuation",
-        "title": "Plastic - deprioritised punctuation",
-        "path": "themes/deprioritised-punctuation.json"
       }
     ],
     "terminalThemes": [
