@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 2,
+  "id": "plastic-theme",
+  "name": "Plastic",
+  "version": "0.1.0",
+  "description": "A community port of Will Stone’s Plastic for VS Code, with two dark editor variants and a matching terminal palette.",
+  "repository": "https://github.com/nivaldomcj/orca-plastic-theme",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "plastic",
+        "title": "Plastic",
+        "path": "themes/dark.json"
+      },
+      {
+        "id": "plastic-deprioritised-punctuation",
+        "title": "Plastic - deprioritised punctuation",
+        "path": "themes/deprioritised-punctuation.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "plastic-terminal",
+        "title": "Plastic",
+        "path": "themes/terminal.json"
+      }
+    ]
+  }
+}
