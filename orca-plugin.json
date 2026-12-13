@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "plastic-theme",
   "name": "Plastic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Will Stone created the original Plastic theme and color palette for VS Code. This community port brings his dark theme and terminal palette to Orca.",
   "repository": "https://github.com/nivaldomcj/orca-plastic-theme",
   "license": "MIT",
