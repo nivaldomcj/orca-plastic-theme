@@ -1,10 +1,15 @@
 # Plastic for Orca
 
-**[Will Stone](https://wstone.uk/) created [Plastic for VS Code](https://github.com/will-stone/plastic) and its [color palette](https://plastic.wstone.uk/).** This independent community port brings his design to Orca’s interface, editor and terminal.
+**[Will Stone](https://wstone.uk/) created [Plastic for VS Code](https://github.com/will-stone/plastic) and its [color palette](https://plastic.wstone.uk/).** [Hadi Alqattan](https://github.com/hadialqattan) based [Plastic Legacy](https://github.com/hadialqattan/plastic-legacy) on Plastic v2.
 
-The plugin includes one dark theme and a matching terminal palette. Orca reads the JSON directly. There are no packages to install or build steps to run.
+This independent community port includes both dark themes and their matching terminal palettes. Orca reads the JSON directly. There are no packages to install or build steps to run.
 
 ![Plastic for Orca showing TypeScript syntax highlighting in the palette example](screenshots/typescript.png)
+
+| Theme | Function names | Built-in types | Terminal palette |
+| --- | --- | --- | --- |
+| [Plastic](themes/dark.json) | Purple | Gold | [Same colors for normal and bright](themes/terminal.json) |
+| [Plastic Legacy](themes/legacy.json) | Orange | Cyan | [Eight distinct bright colors](themes/legacy-terminal.json) |
 
 ## Try it locally
 
@@ -14,23 +19,26 @@ Use Orca 1.4.246 or newer with plugins enabled. From the root of this repository
 orca plugin dev load .
 ```
 
-1. Open **Settings → Appearance**. In dark mode, choose **Plastic** under **Dark theme**.
-2. To use Plastic only in the editor, keep your current app theme and select **Plastic** under **Dark editor theme**.
-3. Under **Settings → Terminal → Terminal themes**, choose **Dark** and select **Plastic**. The ANSI colors match the [original palette](https://plastic.wstone.uk/), including identical normal and bright colors.
+1. In **Settings → Appearance → Dark theme**, select **Plastic** or **Plastic Legacy**.
+2. To change only the editor, select the variant under **Dark editor theme** instead. Open [palette.ts](examples/palette.ts) to compare the colors of `nearestColor` and `string`.
+3. In **Settings → Terminal → Terminal themes → Dark**, select the matching palette.
 
-To preview all 16 ANSI colors, run the [palette demo](examples/palette.sh) in Orca’s terminal from the repository root.
+Run the [palette demo](examples/palette.sh) in Orca’s terminal from the repository root. The argument changes the caption. Your selected terminal theme supplies all 16 ANSI colors.
 
 ```sh
-./examples/palette.sh
+./examples/palette.sh         # Plastic
+./examples/palette.sh legacy  # Plastic Legacy
 ```
+
+Legacy preserves the original ANSI black (`#21252B`), so the standard black swatch can be hard to see against the terminal background (`#181A1F`).
 
 Orca reloads the development folder on save. To remove it, switch back to your previous themes and run `orca plugin dev unload .` from this directory.
 
 ## How the port works
 
-[orca-plugin.json](orca-plugin.json) registers [Plastic](themes/dark.json) and the [terminal palette](themes/terminal.json) as data. The plugin requests no capabilities.
+[orca-plugin.json](orca-plugin.json) registers both themes and terminal palettes as data. The plugin requests no capabilities.
 
-The [VS Code theme](https://github.com/will-stone/plastic/blob/main/themes/main.json) supplies the TextMate rules and ANSI colors. The editor uses `#21252B`, the sidebars and terminal use `#181A1F`, and the borders use `#0D1117`. The app colors map onto [Orca’s theme tokens](https://github.com/stablyai/orca/blob/main/docs/reference/plugin-theme-tokens.md), including chat, worktrees and diffs.
+The [Plastic](https://github.com/will-stone/plastic/blob/main/themes/main.json) and [Plastic Legacy](https://github.com/hadialqattan/plastic-legacy/blob/main/themes/main.json) VS Code themes supply their respective TextMate rules and ANSI colors. Both use `#21252B` for the editor, `#181A1F` for the sidebars and terminal, and `#0D1117` for borders. The app colors map onto [Orca’s theme tokens](https://github.com/stablyai/orca/blob/main/docs/reference/plugin-theme-tokens.md), including chat, worktrees and diffs.
 
 Orca [filters low-contrast colors](https://github.com/stablyai/orca/blob/main/docs/reference/plugin-themes.md). On the editor background, the original `#5F6672` gray has 2.66:1 contrast. Comments use `#69707C` for 3.09:1. Secondary labels are lighter and primary buttons use dark text. Language tokenization can also differ between Orca and VS Code.
 
@@ -41,10 +49,11 @@ orca plugin validate .
 orca plugin test .
 ```
 
-The tests check syntax and text contrast, punctuation color and all 16 ANSI colors.
+The tests check both variants’ registration, contrast, syntax, punctuation and all 16 ANSI colors.
 
 ## Credits
 
-All credit for the original theme design, syntax colors and ANSI palette goes to [Will Stone](https://plastic.wstone.uk/). This repository maintains the Orca port, including the color mappings and contrast adjustments described above.
+All credit for the original design and palette goes to Will Stone. Hadi Alqattan created the Legacy variant. This repository maintains the Orca mappings and contrast adjustments.
 
-Plastic is distributed under the [MIT license](LICENSE). Copyright (c) 2017-present, Will Stone.
+- [Plastic · MIT license](LICENSE) © 2017–present Will Stone
+- [Plastic Legacy · MIT license](LICENSE-LEGACY) © 2017–2021 Will Stone and © 2021–present Hadi Alqattan

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "base": "dark",
+  "tokens": {
+    "--background": "#21252B",
+    "--foreground": "#A9B2C3",
+    "--editor-surface": "#21252B",
+    "--editor-selection": "#A9B2C333",
+    "--card": "#181A1F",
+    "--popover": "#181A1F",
+    "--popover-foreground": "#D4D7D9",
+    "--primary": "#E06C75",
+    "--primary-foreground": "#0D1117",
+    "--secondary": "#0D1117",
+    "--secondary-foreground": "#D4D7D9",
+    "--muted": "#292D34",
+    "--muted-foreground": "#8F98A8",
+    "--accent": "#2F333B",
+    "--accent-foreground": "#FFFFFF",
+    "--border": "#0D1117",
+    "--floating-border": "#404651",
+    "--input": "#404651",
+    "--ring": "#1085FF",
+    "--text-link": "#61AFEF",
+    "--sidebar": "#181A1F",
+    "--sidebar-foreground": "#D4D7D9",
+    "--sidebar-accent": "#27292F",
+    "--worktree-sidebar-active": "#A9B2C333",
+    "--worktree-sidebar-active-border": "#454C57",
+    "--worktree-sidebar-section-divider": "#0D1117",
+    "--host-badge": "#21252B",
+    "--host-badge-foreground": "#A9B2C3",
+    "--tab-bar": "#181A1F",
+    "--tab-active": "#21252B",
+    "--tab-active-foreground": "#D4D7D9",
+    "--tab-inactive": "#181A1F",
+    "--tab-inactive-foreground": "#8F98A8",
+    "--split-divider": "#0D1117",
+    "--split-divider-hover": "#1085FF",
+    "--chat-user-message": "#A9B2C31A",
+    "--chat-bold-foreground": "#D4D7D9",
+    "--chat-muted-foreground": "#8F98A8",
+    "--chat-inline-code": "#0D1117",
+    "--chat-inline-code-foreground": "#98C379",
+    "--chat-code-block": "#181A1F",
+    "--chat-selection": "#A9B2C333",
+    "--chat-selection-foreground": "#D4D7D9",
+    "--git-decoration-added": "#98C379",
+    "--git-decoration-modified": "#D19A66",
+    "--git-decoration-deleted": "#E06C75",
+    "--git-decoration-renamed": "#61AFEF",
+    "--git-decoration-untracked": "#98C379",
+    "--git-decoration-copied": "#56B6C2",
+    "--git-decoration-ignored": "#69707C",
+    "--diff-added": "#98C379",
+    "--diff-added-background": "#98C3790D",
+    "--diff-added-emphasis": "#98C3791A",
+    "--diff-removed": "#E48189",
+    "--diff-removed-background": "#E06C7513",
+    "--diff-removed-emphasis": "#E06C7526",
+    "--chart-1": "#61AFEF",
+    "--chart-2": "#98C379",
+    "--chart-3": "#E5C07B",
+    "--chart-4": "#D19A66",
+    "--chart-5": "#E06C75"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#69707C"
+      }
+    },
+    {
+      "scope": [
+        "entity",
+        "entity.name.function",
+        "support.function",
+        "punctuation.definition.entity"
+      ],
+      "settings": {
+        "foreground": "#D19A66"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "punctuation.definition.keyword"
+      ],
+      "settings": {
+        "foreground": "#E06C75"
+      }
+    },
+    {
+      "scope": [
+        "constant",
+        "keyword.other",
+        "support.type"
+      ],
+      "settings": {
+        "foreground": "#56B6C2"
+      }
+    },
+    {
+      "scope": [
+        "storage",
+        "support.class",
+        "support.constant",
+        "markup.underline.link"
+      ],
+      "settings": {
+        "foreground": "#61AFEF"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "markup.inline"
+      ],
+      "settings": {
+        "foreground": "#98C379"
+      }
+    },
+    {
+      "scope": [
+        "entity.name",
+        "variable.language",
+        "markup.heading"
+      ],
+      "settings": {
+        "foreground": "#E5C07B"
+      }
+    },
+    {
+      "scope": [
+        "support.type.property-name",
+        "support.variable",
+        "variable"
+      ],
+      "settings": {
+        "foreground": "#D4D7D9"
+      }
+    },
+    {
+      "scope": [
+        "meta.brace",
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "#A9B2C3"
+      }
+    },
+    {
+      "name": "bold",
+      "scope": [
+        "markup.bold",
+        "punctuation.definition.bold",
+        "entity.other.attribute-name.id"
+      ],
+      "settings": {
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "italic",
+      "scope": [
+        "comment",
+        "markup.italic",
+        "punctuation.definition.italic"
+      ],
+      "settings": {
+        "fontStyle": "italic"
+      }
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "plastic-theme",
   "name": "Plastic",
-  "version": "0.1.1",
-  "description": "Will Stone created the original Plastic theme and color palette for VS Code. This community port brings his dark theme and terminal palette to Orca.",
+  "version": "0.2.0",
+  "description": "A community port of Will Stone’s Plastic theme and palette for VS Code, including Hadi Alqattan’s Plastic Legacy variant. Both include matching terminal colors.",
   "repository": "https://github.com/nivaldomcj/orca-plastic-theme",
   "license": "MIT",
   "screenshots": [
@@ -34,6 +34,11 @@
         "id": "plastic",
         "title": "Plastic",
         "path": "themes/dark.json"
+      },
+      {
+        "id": "plastic-legacy",
+        "title": "Plastic Legacy",
+        "path": "themes/legacy.json"
       }
     ],
     "terminalThemes": [
@@ -41,6 +46,11 @@
         "id": "plastic-terminal",
         "title": "Plastic",
         "path": "themes/terminal.json"
+      },
+      {
+        "id": "plastic-legacy-terminal",
+        "title": "Plastic Legacy",
+        "path": "themes/legacy-terminal.json"
       }
     ]
   }
