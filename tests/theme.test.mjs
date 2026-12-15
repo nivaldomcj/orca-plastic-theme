@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
-function readJson(path) {
-  return JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
+function readJson(path, reviver) {
+  return JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'), reviver)
 }
 
 const { themes, terminalThemes } = readJson('orca-plugin.json').contributes
@@ -45,6 +45,7 @@ const standard = {
 const variants = [
   standard,
   { ...standard, id: 'plastic-bright', title: 'Plastic Bright', foreground: '#C6CCD7' },
+  { ...standard, id: 'plastic-soft', title: 'Plastic Soft', variable: standard.foreground },
   {
     id: 'plastic-legacy', title: 'Plastic Legacy', foreground: '#A9B2C3', normal: legacy, bright: legacyBright,
     tabBar: '#181A1F', variable: '#D4D7D9', functionName: '#D19A66', builtInType: '#56B6C2'
@@ -74,6 +75,7 @@ for (const variant of variants) {
     assertContrast(tokens['--foreground'], tokens['--background'], 4.5)
     const { terminal } = readJson(palette.path)
     assertContrast(terminal.foreground, terminal.background, 4.5)
+    assertContrast(terminal.selectionForeground, terminal.selectionBackground, 4.5)
     assertContrast(tokens['--text-link'], tokens['--editor-surface'], 4.5)
   })
 
@@ -131,4 +133,27 @@ test('Plastic Bright changes only the workspace background and intended text col
   palette.terminal.foreground = '#C6CCD7'
   assert.deepEqual(readJson('themes/bright.json'), app)
   assert.deepEqual(readJson('themes/bright-terminal.json'), palette)
+})
+
+test('Plastic Soft replaces Bright’s primary gray in the app, editor and terminal', () => {
+  const soften = (_, value) => value === standard.variable ? standard.foreground : value
+  const app = readJson('themes/bright.json', soften)
+  app.tokens['--muted-foreground'] = '#939AAA'
+  app.tokens['--tab-inactive-foreground'] = '#798390'
+  assert.deepEqual(readJson('themes/soft.json'), app)
+  assert.deepEqual(readJson('themes/soft-terminal.json'), readJson('themes/bright-terminal.json', soften))
+})
+
+test('Plastic Soft preserves Bright’s relative contrast for branch labels and inactive tabs', () => {
+  const bright = readJson('themes/bright.json').tokens
+  const soft = readJson('themes/soft.json').tokens
+  for (const [label, surface, primary, primarySurface] of [
+    ['--muted-foreground', '--worktree-sidebar', '--foreground', '--worktree-sidebar'],
+    ['--tab-inactive-foreground', '--tab-inactive', '--tab-active-foreground', '--tab-active']
+  ]) {
+    const relativeContrast = tokens =>
+      contrastRatio(tokens[label], tokens[surface]) / contrastRatio(tokens[primary], tokens[primarySurface])
+    assertContrast(soft[label], soft[surface], 4.5)
+    assert.ok(Math.abs(relativeContrast(soft) - relativeContrast(bright)) < 0.01, label)
+  }
 })

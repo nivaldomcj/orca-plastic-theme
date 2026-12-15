@@ -11,13 +11,18 @@ case "${1:-plastic}" in
         credit='Theme & palette by Will Stone'
         note='Plastic Bright keeps the same ANSI colors as Plastic.'
         ;;
+    soft)
+        title='Soft for Orca'
+        credit='Theme & palette by Will Stone'
+        note='Plastic Soft matches the terminal foreground to ANSI white.'
+        ;;
     legacy)
         title='Legacy for Orca'
         credit='Will Stone & Hadi Alqattan'
         note='Legacy has eight distinct bright colors.'
         ;;
     *)
-        printf 'Usage: %s [plastic|bright|legacy]\n' "$0" >&2
+        printf 'Usage: %s [plastic|bright|soft|legacy]\n' "$0" >&2
         exit 2
         ;;
 esac
@@ -53,8 +58,8 @@ done
 
 printf '\n  %s\n\n' "$note"
 
-if [ "${1:-}" = bright ]; then
-    # ANSI white stays #A9B2C3 in both palettes, so it serves as a reference.
+if [ "${1:-}" = bright ] || [ "${1:-}" = soft ]; then
+    # ANSI white stays #A9B2C3 in Bright and Soft, so it serves as a reference.
     sample='The quick brown fox jumps over the lazy dog.'
     printf '  \033[37mPlastic reference  %s\033[0m\n' "$sample"
     printf '  Active foreground  %s\n\n' "$sample"
