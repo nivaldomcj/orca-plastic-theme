@@ -1,10 +1,15 @@
 #!/bin/sh
-# The argument changes the caption. The terminal supplies the ANSI colors.
+# The terminal supplies the colors. Arguments choose the caption and comparison.
 case "${1:-plastic}" in
     plastic)
         title='for Orca'
         credit='Theme & palette by Will Stone'
         note='Plastic uses the same colors for both sets.'
+        ;;
+    bright)
+        title='Bright for Orca'
+        credit='Theme & palette by Will Stone'
+        note='Plastic Bright keeps the same ANSI colors as Plastic.'
         ;;
     legacy)
         title='Legacy for Orca'
@@ -12,7 +17,7 @@ case "${1:-plastic}" in
         note='Legacy has eight distinct bright colors.'
         ;;
     *)
-        printf 'Usage: %s [plastic|legacy]\n' "$0" >&2
+        printf 'Usage: %s [plastic|bright|legacy]\n' "$0" >&2
         exit 2
         ;;
 esac
@@ -47,3 +52,10 @@ for color in Black Red Green Yellow Blue Magenta Cyan White; do
 done
 
 printf '\n  %s\n\n' "$note"
+
+if [ "${1:-}" = bright ]; then
+    # ANSI white stays #A9B2C3 in both palettes, so it serves as a reference.
+    sample='The quick brown fox jumps over the lazy dog.'
+    printf '  \033[37mPlastic reference  %s\033[0m\n' "$sample"
+    printf '  Active foreground  %s\n\n' "$sample"
+fi

@@ -26,20 +26,27 @@ function luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-function assertContrast(text, surface, minimum) {
+function contrastRatio(text, surface) {
   const a = luminance(text)
   const b = luminance(surface)
-  const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+
+function assertContrast(text, surface, minimum) {
+  const ratio = contrastRatio(text, surface)
   assert.ok(ratio >= minimum, `${text} on ${surface} has only ${ratio.toFixed(2)}:1 contrast`)
 }
 
+const standard = {
+  id: 'plastic', title: 'Plastic', foreground: '#A9B2C3', normal: plastic, bright: plastic,
+  tabBar: '#0D1117', variable: '#C6CCD7', functionName: '#B57EDC', builtInType: '#E5C07B'
+}
+
 const variants = [
+  standard,
+  { ...standard, id: 'plastic-bright', title: 'Plastic Bright', foreground: '#C6CCD7' },
   {
-    id: 'plastic', title: 'Plastic', normal: plastic, bright: plastic,
-    tabBar: '#0D1117', variable: '#C6CCD7', functionName: '#B57EDC', builtInType: '#E5C07B'
-  },
-  {
-    id: 'plastic-legacy', title: 'Plastic Legacy', normal: legacy, bright: legacyBright,
+    id: 'plastic-legacy', title: 'Plastic Legacy', foreground: '#A9B2C3', normal: legacy, bright: legacyBright,
     tabBar: '#181A1F', variable: '#D4D7D9', functionName: '#D19A66', builtInType: '#56B6C2'
   }
 ]
@@ -65,12 +72,16 @@ for (const variant of variants) {
       assertContrast(tokens[`--${name}-foreground`], tokens[`--${name}`], 4.5)
     }
     assertContrast(tokens['--foreground'], tokens['--background'], 4.5)
+    const { terminal } = readJson(palette.path)
+    assertContrast(terminal.foreground, terminal.background, 4.5)
     assertContrast(tokens['--text-link'], tokens['--editor-surface'], 4.5)
   })
 
   test(`${title} preserves its interface and syntax colors`, () => {
     const { tokens, tokenColors } = readJson(app.path)
     const color = scope => tokenColors.find(rule => rule.scope.includes(scope))?.settings.foreground
+    assert.equal(tokens['--foreground'], variant.foreground)
+    assert.equal(readJson(palette.path).terminal.foreground, variant.foreground)
     assert.equal(tokens['--tab-bar'], variant.tabBar)
     assert.equal(tokens['--sidebar-foreground'], variant.variable)
     assert.equal(color('punctuation'), tokens['--foreground'])
@@ -88,3 +99,36 @@ for (const variant of variants) {
     }
   })
 }
+
+test('Plastic Bright keeps inactive tabs, comments and ignored files muted', () => {
+  const { tokens, tokenColors } = readJson('themes/bright.json')
+  assert.equal(tokens['--tab-inactive-foreground'], '#8F98A8')
+  assert.equal(tokens['--git-decoration-ignored'], '#69707C')
+  const comment = tokenColors.find(rule => rule.scope.includes('comment') && rule.settings.foreground)
+  assert.equal(comment.settings.foreground, '#69707C')
+})
+
+test('Plastic Bright keeps branch labels readable and dimmer than workspace names', () => {
+  const { tokens } = readJson('themes/bright.json')
+  const sidebar = tokens['--worktree-sidebar']
+  const workspace = contrastRatio(tokens['--foreground'], sidebar)
+  const branch = contrastRatio(tokens['--muted-foreground'], sidebar)
+  assert.ok(branch >= 4.5 && branch < workspace, `Branch contrast ${branch}, workspace contrast ${workspace}`)
+})
+
+test('Plastic Bright changes only the workspace background and intended text colors', () => {
+  const app = readJson('themes/dark.json')
+  const palette = readJson('themes/terminal.json')
+  assert.equal(app.tokens['--sidebar'], '#181A1F')
+  assert.equal(app.tokens['--worktree-sidebar'], undefined)
+  app.tokens['--worktree-sidebar'] = '#0D1117'
+  for (const token of ['--foreground', '--host-badge-foreground', '--chat-muted-foreground']) {
+    app.tokens[token] = '#C6CCD7'
+  }
+  app.tokens['--muted-foreground'] = standard.foreground
+  const punctuation = app.tokenColors.find(rule => rule.scope.includes('punctuation'))
+  punctuation.settings.foreground = '#C6CCD7'
+  palette.terminal.foreground = '#C6CCD7'
+  assert.deepEqual(readJson('themes/bright.json'), app)
+  assert.deepEqual(readJson('themes/bright-terminal.json'), palette)
+})

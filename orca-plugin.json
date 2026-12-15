@@ -3,7 +3,7 @@
   "id": "plastic-theme",
   "name": "Plastic",
   "version": "0.2.0",
-  "description": "A community port of Will Stone’s Plastic theme and palette for VS Code, including Hadi Alqattan’s Plastic Legacy variant. Both include matching terminal colors.",
+  "description": "A community port of Will Stone’s Plastic theme and palette for VS Code, with Plastic Bright, Hadi Alqattan’s Plastic Legacy and matching terminal palettes.",
   "repository": "https://github.com/nivaldomcj/orca-plastic-theme",
   "license": "MIT",
   "screenshots": [
@@ -36,6 +36,11 @@
         "path": "themes/dark.json"
       },
       {
+        "id": "plastic-bright",
+        "title": "Plastic Bright",
+        "path": "themes/bright.json"
+      },
+      {
         "id": "plastic-legacy",
         "title": "Plastic Legacy",
         "path": "themes/legacy.json"
@@ -46,6 +51,11 @@
         "id": "plastic-terminal",
         "title": "Plastic",
         "path": "themes/terminal.json"
+      },
+      {
+        "id": "plastic-bright-terminal",
+        "title": "Plastic Bright",
+        "path": "themes/bright-terminal.json"
       },
       {
         "id": "plastic-legacy-terminal",
