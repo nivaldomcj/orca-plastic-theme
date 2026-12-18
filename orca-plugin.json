@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "plastic-theme",
   "name": "Plastic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A community port of Will Stone’s Plastic theme and palette for VS Code, with Bright and Soft variants, Hadi Alqattan’s Plastic Legacy and matching terminal palettes.",
   "repository": "https://github.com/nivaldomcj/orca-plastic-theme",
   "license": "MIT",
